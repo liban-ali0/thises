@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ t.services_title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {{ bokeh_cdn|safe }}
+  <style>
+    .services-container {
+      display: flex;
+      flex-direction: column;
+      padding: 1rem 2rem;
+      gap: 2rem;
+    }
+
+    .year-section {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      padding: 1.5rem;
+    }
+
+    .year-section h2 {
+      margin-bottom: 1rem;
+      color: #00548A;
+      font-size: 1.5rem;
+    }
+
+    .graph-layout {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .graph-container {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .side-panel {
+      width: 320px;
+      flex-shrink: 0;
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 1rem;
+      min-height: 400px;
+    }
+
+    .side-panel h3 {
+      color: #00548A;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      border-bottom: 2px solid #F79520;
+      padding-bottom: 0.5rem;
+    }
+
+    .side-panel .placeholder {
+      color: #666;
+      font-size: 0.95rem;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .field-selector {
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .field-selector label {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .field-selector select {
+      padding: 0.5rem 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+      min-width: 200px;
+    }
+
+    .field-selector button {
+      background: #00548A;
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .field-selector button:hover {
+      background: #F79520;
+    }
+
+    .tables-container {
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 1200px) {
+      .graph-layout {
+        flex-direction: column;
+      }
+      .side-panel {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="/"><img src="{{ url_for('static', filename='img/ostim_logo.png') }}" alt="Ostim TU logo" class="logo"></a>
+    <nav>
+      <a href="/">{{ t.nav_home }}</a>
+      <a href="/services">{{ t.nav_services }}</a>
+      <a href="/analytics">{{ t.nav_analytics }}</a>
+      <div class="lang-toggle">
+        <a href="{{ url_for('set_language', lang='en') }}" class="lang-btn {% if lang == 'en' %}active{% endif %}">EN</a>
+        <a href="{{ url_for('set_language', lang='tr') }}" class="lang-btn {% if lang == 'tr' %}active{% endif %}">TR</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="services-container">
+    <!-- 2021 Section -->
+    <section class="year-section">
+      <h2>{{ t.data_2021 }}</h2>
+      <form method="GET" action="/services" class="field-selector">
+        <label for="ana1">{{ t.main_field }}:</label>
+        <select name="ana1" id="ana1">
+          {% for opt in ANA_OPTIONS %}
+            <option value="{{ opt }}" {% if opt == ana1 %}selected{% endif %}>{{ opt }}</option>
+          {% endfor %}
+        </select>
+        <input type="hidden" name="ana2" value="{{ ana2 }}">
+        <button type="submit">{{ t.update_btn }} 2021</button>
+      </form>
+
+      <div class="graph-layout">
+        <div class="graph-container">
+          {{ bokeh_div1|safe }}
+        </div>
+        <div class="side-panel">
+          <h3>{{ t.university_rankings }}</h3>
+          <div class="placeholder">
+            {{ t.click_to_see }}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2023 Section -->
+    <section class="year-section">
+      <h2>{{ t.data_2023 }}</h2>
+      <form method="GET" action="/services" class="field-selector">
+        <input type="hidden" name="ana1" value="{{ ana1 }}">
+        <label for="ana2">{{ t.main_field }}:</label>
+        <select name="ana2" id="ana2">
+          {% for opt in ANA_OPTIONS %}
+            <option value="{{ opt }}" {% if opt == ana2 %}selected{% endif %}>{{ opt }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">{{ t.update_btn }} 2023</button>
+      </form>
+
+      <div class="graph-layout">
+        <div class="graph-container">
+          {{ bokeh_div2|safe }}
+        </div>
+        <div class="side-panel">
+          <h3>{{ t.university_rankings }}</h3>
+          <div class="placeholder">
+            {{ t.click_to_see }}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {{ bokeh_script1|safe }}
+  {{ bokeh_script2|safe }}
+
+  <footer class="site-footer">
+    {{ t.footer_text }}
+  </footer>
+
+</body>
+</html>

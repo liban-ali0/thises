@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ t.home_title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="/"><img src="{{ url_for('static', filename='img/ostim_logo.png') }}" alt="Ostim TU logo" class="logo"></a>
+    <nav>
+      <a href="/">{{ t.nav_home }}</a>
+      <a href="/services">{{ t.nav_services }}</a>
+      <a href="/analytics">{{ t.nav_analytics }}</a>
+      <div class="lang-toggle">
+        <a href="{{ url_for('set_language', lang='en') }}" class="lang-btn {% if lang == 'en' %}active{% endif %}">EN</a>
+        <a href="{{ url_for('set_language', lang='tr') }}" class="lang-btn {% if lang == 'tr' %}active{% endif %}">TR</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>{{ t.hero_title }}</h1>
+      <p>{{ t.hero_subtitle }}</p>
+      <a href="{{ url_for('services') }}" class="btn btn-primary">{{ t.hero_button }}</a>
+    </div>
+  </section>
+
+  <section class="overview">
+    <div class="text-block">
+      <h2>{{ t.overview_title }}</h2>
+      <p>{{ t.overview_text }}</p>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature-card">
+      <h3>{{ t.feature_graphs }}</h3>
+      <p>{{ t.feature_graphs_desc }}</p>
+    </div>
+    <div class="feature-card">
+      <h3>{{ t.feature_comparison }}</h3>
+      <p>{{ t.feature_comparison_desc }}</p>
+    </div>
+    <div class="feature-card">
+      <h3>{{ t.feature_filter }}</h3>
+      <p>{{ t.feature_filter_desc }}</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    {{ t.footer_text }}
+  </footer>
+
+</body>
+</html>
