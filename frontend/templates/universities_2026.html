@@ -1,0 +1,57 @@
+{% set title = '2026 üniversite listeleri' if lang == 'tr' else '2026 university lists' %}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title }} | Competence Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/explore.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/services.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='img/ostim_logo.png') }}" alt="OSTİM Teknik Üniversitesi" class="logo"></a>
+    <nav>
+      <a href="{{ url_for('home') }}">{{ t.nav_home }}</a>
+      <a href="{{ url_for('services') }}">{{ t.nav_services }}</a>
+      <a href="{{ url_for('explore') }}">{{ explore_nav }}</a>
+      <a href="{{ url_for('rankings') }}">{{ rankings_nav }}</a>
+      <a href="{{ url_for('coverage') }}" aria-current="true">{{ comparison_nav }}</a>
+      <a href="{{ url_for('methodology') }}">{{ t.nav_methodology }}</a>
+      <a href="{{ url_for('analytics') }}">{{ t.nav_analytics }}</a>
+      <div class="lang-toggle">
+        <a href="{{ url_for('set_language', lang='en') }}" lang="en" class="lang-btn {% if lang == 'en' %}active{% endif %}">EN</a>
+        <a href="{{ url_for('set_language', lang='tr') }}" lang="tr" class="lang-btn {% if lang == 'tr' %}active{% endif %}">TR</a>
+      </div>
+    </nav>
+  </header>
+  <main class="explore services pages">
+    <h1>{{ title }}</h1>
+    <p>{{ 'Listeler, TÜBİTAK’ın 2026 alan grafiklerindeki 134 alt alanı kapsar. Üniversiteler, ilgili alt alanda kalite ve hacim puanlarının ikisi de kendi ortancasını kesin olarak aştığında listeye girer. Hesaplama yuvarlanmamış puanlarla yapılır.' if lang == 'tr' else 'The lists cover all 134 subfields in TÜBİTAK’s 2026 field charts. A university is included when both its quality and volume scores strictly exceed the respective subfield medians. The calculation uses unrounded scores.' }}</p>
+    <p><a href="{{ charts26 }}">{{ 'TÜBİTAK alan grafikleri ve yöntem' if lang == 'tr' else 'TÜBİTAK field charts and methodology' }}</a> · <a href="{{ report26 }}">{{ 'TÜBİTAK 2026 raporu' if lang == 'tr' else 'TÜBİTAK 2026 report' }}</a></p>
+    <form class="controls" method="get" action="{{ url_for('universities_2026') }}">
+      <div class="wide"><label for="subject">{{ 'Alt alan' if lang == 'tr' else 'Subfield' }}</label>
+      <select id="subject" name="subject">
+        {% for item in rows %}<option value="{{ loop.index }}" {% if subject == loop.index %}selected{% endif %}>{{ item.field }} — {{ item.label }}</option>{% endfor %}
+      </select></div>
+      <button class="download" type="submit">{{ 'Listeyi göster' if lang == 'tr' else 'Show list' }}</button>
+    </form>
+    <section class="year-section">
+    <h2>{{ row.label }}</h2>
+    <p>{{ 'Kalite ortancası' if lang == 'tr' else 'Quality median' }} {{ row.quality|score }} / 60 ·
+       {{ 'Hacim ortancası' if lang == 'tr' else 'Volume median' }} {{ row.volume|score }} / 40</p>
+    <p id="university-count">{{ row.above_both|length }} / {{ row.n }} {{ 'üniversite her iki ortancayı aşıyor.' if lang == 'tr' else 'universities exceed both medians.' }}</p>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th scope="col">{{ 'Üniversite' if lang == 'tr' else 'University' }}</th><th scope="col" class="num">{{ 'Kalite puanı' if lang == 'tr' else 'Quality score' }}</th><th scope="col" class="num">{{ 'Hacim puanı' if lang == 'tr' else 'Volume score' }}</th></tr></thead>
+      <tbody>{% for university in row.above_both %}<tr>
+        <th scope="row">{{ university.name|university }}</th>
+        <td class="num">{{ university.quality|score }}</td>
+        <td class="num">{{ university.volume|score }}</td>
+      </tr>{% endfor %}</tbody>
+    </table></div>
+    </section>
+  </main>
+  <footer class="site-footer">{{ t.footer_text }}</footer>
+</body>
+</html>

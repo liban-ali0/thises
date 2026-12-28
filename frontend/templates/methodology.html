@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ t.method_title }} | Competence Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='img/ostim_logo.png') }}" alt="OSTİM Teknik Üniversitesi" class="logo"></a>
+    <nav>
+      <a href="{{ url_for('home') }}">{{ t.nav_home }}</a>
+      <a href="{{ url_for('services') }}">{{ t.nav_services }}</a>
+      <a href="{{ url_for('explore') }}">{{ explore_nav }}</a>
+      <a href="{{ url_for('rankings') }}">{{ rankings_nav }}</a>
+      <a href="{{ url_for('coverage') }}">{{ comparison_nav }}</a>
+      <a href="{{ url_for('methodology') }}" aria-current="page">{{ t.nav_methodology }}</a>
+      <a href="{{ url_for('analytics') }}">{{ t.nav_analytics }}</a>
+      <div class="lang-toggle">
+        <a href="{{ url_for('set_language', lang='en') }}" lang="en" class="lang-btn {% if lang == 'en' %}active{% endif %}">EN</a>
+        <a href="{{ url_for('set_language', lang='tr') }}" lang="tr" class="lang-btn {% if lang == 'tr' %}active{% endif %}">TR</a>
+      </div>
+    </nav>
+  </header>
+  <main class="methodology">
+    <h1>{{ t.method_title }}</h1>
+    <p>{{ t.method_intro }}</p>
+    <section aria-labelledby="sources">
+      <h2 id="sources">{{ t.method_source_title }}</h2>
+      <p>{{ t.method_source_text }}</p>
+      <p>{{ t.method_period_text }}</p>
+      <ul>
+        <li><a href="{{ tubitak_method }}">{{ t.source_tubitak_method }}</a></li>
+        <li><a href="{{ report_2021 }}">{{ t.source_official_2021 }}</a></li>
+        <li><a href="{{ report_2023 }}">{{ t.source_official_2023 }}</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="metrics">
+      <h2 id="metrics">{{ t.method_metrics_title }}</h2>
+      <dl>
+        <dt>{{ t.method_mp_label }}</dt>
+        <dd><p><code>MP = √(Q² + V²)</code></p><p>{{ t.method_mp_text }}</p></dd>
+        <dt>{{ t.method_target_label }}</dt>
+        <dd>{{ t.method_target_text }}</dd>
+        <dt>{{ t.method_field_label }}</dt>
+        <dd>{{ t.method_field_text }}</dd>
+        <dt>{{ t.method_mean_label }}</dt>
+        <dd>{{ t.method_mean_text }}</dd>
+      </dl>
+    </section>
+    <section aria-labelledby="panel-2021">
+      <h2 id="panel-2021">{{ t.method_legacy_title }}</h2>
+      <p>{{ t.method_legacy_text }}</p>
+      <p><a href="{{ report_2021 }}">{{ t.source_official_2021 }}</a></p>
+    </section>
+    <section aria-labelledby="limitations">
+      <h2 id="limitations">{{ t.method_limits_title }}</h2>
+      <p>{{ t.method_limits_text }}</p>
+      <p>{{ t.method_compare_text }}</p>
+    </section>
+  </main>
+  <footer class="site-footer">{{ t.footer_text }}</footer>
+</body>
+</html>

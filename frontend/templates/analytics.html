@@ -7,104 +7,28 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
-    .analytics-container {
-      padding: 2rem;
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-
-    .analytics-header {
-      margin-bottom: 2rem;
-    }
-
-    .analytics-header h1 {
-      color: #00548A;
-      font-size: 2rem;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 2rem;
-    }
-
-    .stat-card {
-      background: #fff;
-      border-radius: 8px;
-      padding: 1.5rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-      text-align: center;
-    }
-
-    .stat-card .stat-value {
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: #00548A;
-    }
-
-    .stat-card .stat-label {
-      color: #666;
-      font-size: 0.95rem;
-      margin-top: 0.5rem;
-    }
-
-    .analytics-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-      margin-bottom: 2rem;
-    }
-
-    .analytics-card {
-      background: #fff;
-      border-radius: 8px;
-      padding: 1.5rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    }
-
-    .analytics-card h3 {
-      color: #00548A;
-      margin-bottom: 1rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 2px solid #F79520;
-    }
-
-    .analytics-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .analytics-table th,
-    .analytics-table td {
-      padding: 0.75rem;
-      text-align: left;
-      border-bottom: 1px solid #eee;
-    }
-
-    .analytics-table th {
-      background: #f8f9fa;
-      font-weight: 600;
-      color: #333;
-    }
-
-    .analytics-table tr:hover {
-      background: #f8f9fa;
-    }
-
-    .chart-container {
-      position: relative;
-      height: 300px;
-    }
-
-    .full-width {
-      grid-column: 1 / -1;
-    }
-
-    @media (max-width: 900px) {
-      .analytics-row {
-        grid-template-columns: 1fr;
-      }
+    .analytics-container { padding: 2rem; max-width: 1640px; margin: 0 auto; }
+    .analytics-header h1 { font-size: clamp(1.8rem, 3vw, 2.4rem); letter-spacing: -.02em; margin-bottom: 1.25rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin-bottom: 1.25rem;
+                  background: var(--blue-deep); color: #fff; border-radius: var(--radius); padding: 1.6rem 1.75rem; }
+    .stat-card { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+    .stat-value { font-size: 1.9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .stat-label { color: #b9d0df; font-size: .9rem; font-weight: 600; }
+    .analytics-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+    .analytics-card { min-width: 0; overflow-x: auto; background: var(--surface); border-radius: var(--radius); padding: 1.6rem 1.75rem; }
+    .analytics-card h3 { font-size: 1.25rem; margin-bottom: .8rem; }
+    .analytics-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .analytics-table th, .analytics-table td { padding: .6rem; text-align: left; border-bottom: 1px solid #e6ecf0; font-variant-numeric: tabular-nums; }
+    .analytics-table th { color: var(--ink-soft); font-size: .84rem; border-bottom-color: #b4c1cb; }
+    .chart-container { position: relative; height: 300px; }
+    .full-width { grid-column: 1 / -1; }
+    @media (max-width: 900px) { .analytics-row { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 660px) {
+      .analytics-container { padding: 1rem; }
+      .stats-grid { grid-template-columns: 1fr 1fr; padding: 1.1rem; }
+      .analytics-card { padding: 1.1rem; }
+      .analytics-table { font-size: .82rem; }
+      .analytics-table th, .analytics-table td { padding: .5rem .3rem; }
     }
   </style>
 </head>
@@ -115,7 +39,11 @@
     <nav>
       <a href="/">{{ t.nav_home }}</a>
       <a href="/services">{{ t.nav_services }}</a>
-      <a href="/analytics">{{ t.nav_analytics }}</a>
+      <a href="{{ url_for('explore') }}">{{ explore_nav }}</a>
+      <a href="{{ url_for('rankings') }}">{{ rankings_nav }}</a>
+      <a href="{{ url_for('coverage') }}">{{ comparison_nav }}</a>
+      <a href="{{ url_for('methodology') }}">{{ t.nav_methodology }}</a>
+      <a href="/analytics" aria-current="page">{{ t.nav_analytics }}</a>
       <div class="lang-toggle">
         <a href="{{ url_for('set_language', lang='en') }}" class="lang-btn {% if lang == 'en' %}active{% endif %}">EN</a>
         <a href="{{ url_for('set_language', lang='tr') }}" class="lang-btn {% if lang == 'tr' %}active{% endif %}">TR</a>
@@ -180,7 +108,7 @@
             {% endfor %}
             {% if not data.countries %}
             <tr>
-              <td colspan="2" style="text-align: center; color: #999;">No data yet</td>
+              <td colspan="2" style="text-align: center; color: #4a5b69;">No data yet</td>
             </tr>
             {% endif %}
           </tbody>
@@ -206,7 +134,7 @@
             {% endfor %}
             {% if not data.pages %}
             <tr>
-              <td colspan="2" style="text-align: center; color: #999;">No data yet</td>
+              <td colspan="2" style="text-align: center; color: #4a5b69;">No data yet</td>
             </tr>
             {% endif %}
           </tbody>
@@ -222,7 +150,6 @@
           <thead>
             <tr>
               <th>{{ t.timestamp }}</th>
-              <th>{{ t.ip_address }}</th>
               <th>{{ t.page }}</th>
               <th>{{ t.country }}</th>
               <th>{{ t.city }}</th>
@@ -232,7 +159,6 @@
             {% for row in data.recent_visits %}
             <tr>
               <td>{{ row.timestamp }}</td>
-              <td>{{ row.ip_address }}</td>
               <td>{{ row.path }}</td>
               <td>{{ row.country }}</td>
               <td>{{ row.city }}</td>
@@ -240,7 +166,7 @@
             {% endfor %}
             {% if not data.recent_visits %}
             <tr>
-              <td colspan="5" style="text-align: center; color: #999;">No data yet</td>
+              <td colspan="4" style="text-align: center; color: #4a5b69;">No data yet</td>
             </tr>
             {% endif %}
           </tbody>
@@ -259,6 +185,8 @@
     const labels = dailyData.map(d => d.date);
     const values = dailyData.map(d => d.count);
 
+    Chart.defaults.font.family = "Figtree, Arial, sans-serif";
+    Chart.defaults.color = "#4a5b69";
     new Chart(document.getElementById('dailyChart'), {
       type: 'line',
       data: {

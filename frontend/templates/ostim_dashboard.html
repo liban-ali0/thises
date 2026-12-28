@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ 'OSTİM 2026 Yetkinlik Grafikleri' if lang == 'tr' else 'OSTİM 2026 Competence Charts' }} | Competence Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {{ bokeh_cdn|safe }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/explore.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/services.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='img/ostim_logo.png') }}" alt="OSTİM Teknik Üniversitesi" class="logo"></a>
+    <nav>
+      <a href="{{ url_for('home') }}">{{ t.nav_home }}</a>
+      <a href="{{ url_for('services') }}">{{ t.nav_services }}</a>
+      <a href="{{ url_for('explore') }}">{{ explore_nav }}</a>
+      <a href="{{ url_for('rankings') }}">{{ rankings_nav }}</a>
+      <a href="{{ url_for('coverage') }}" aria-current="true">{{ comparison_nav }}</a>
+      <a href="{{ url_for('methodology') }}">{{ t.nav_methodology }}</a>
+      <a href="{{ url_for('analytics') }}">{{ t.nav_analytics }}</a>
+      <div class="lang-toggle">
+        <a href="{{ url_for('set_language', lang='en') }}" lang="en" class="lang-btn {% if lang == 'en' %}active{% endif %}">EN</a>
+        <a href="{{ url_for('set_language', lang='tr') }}" lang="tr" class="lang-btn {% if lang == 'tr' %}active{% endif %}">TR</a>
+      </div>
+    </nav>
+  </header>
+  <main class="explore services pages">
+    <h1>{{ 'OSTİM Teknik Üniversitesi — 2026 yetkinlik grafikleri' if lang == 'tr' else 'OSTİM Technical University — 2026 competence charts' }}</h1>
+    <p>{{ 'Her nokta bir alt alanı gösterir. Sıfır çizgileri ilgili alt alanın kalite ve hacim ortancalarını temsil eder. Noktaya tıklayarak puanları, ortancaları ve sıralamaları görebilirsiniz.' if lang == 'tr' else 'Each point represents one subfield. The zero lines represent that subfield’s quality and volume medians. Click a point to see its scores, medians, and ranks.' }}</p>
+    <section class="year-section"><div class="year-layout">
+    <div>{{ scatter_div|safe }}</div>
+    <section class="detail" id="ostim-point-detail" aria-live="polite">
+      <p>{{ 'Puanları ve sıralamaları görmek için bir alt alan noktasına tıklayın.' if lang == 'tr' else 'Click a subfield point to see its scores and ranks.' }}</p>
+    </section>
+    </div></section>
+    {% for group in ostim_regions %}
+      {% set region = loop.index0 %}
+      {% for row in group %}
+        <template id="ostim-point-{{ region }}-{{ loop.index0 }}">
+          <h3>{{ row.label }}</h3>
+          <p>{{ row.field }}</p>
+          <table class="data-table"><tbody>
+            {% for name, value in [
+              ('Kalite puanı' if lang == 'tr' else 'Quality score', row.ostim[0]|score),
+              ('Kalite ortancası' if lang == 'tr' else 'Quality median', row.quality|score),
+              ('Hacim puanı' if lang == 'tr' else 'Volume score', row.ostim[1]|score),
+              ('Hacim ortancası' if lang == 'tr' else 'Volume median', row.volume|score),
+              ('Toplam puan' if lang == 'tr' else 'Total score', row.total|score),
+              ('Türkiye sırası' if lang == 'tr' else 'Rank in Türkiye', row.total_rank ~ ' / ' ~ row.n),
+              ('Kalite sırası' if lang == 'tr' else 'Quality rank', row.quality_rank ~ ' / ' ~ row.n)] %}
+            <tr><th scope="row">{{ name }}</th><td class="num">{{ value }}</td></tr>
+            {% endfor %}
+          </tbody></table>
+          <p><a href="{{ charts26 }}">{{ 'TÜBİTAK alan grafikleri' if lang == 'tr' else 'TÜBİTAK field charts' }}</a></p>
+        </template>
+      {% endfor %}
+    {% endfor %}
+    <section class="year-section">{{ bars_div|safe }}</section>
+    {% include 'ostim_2026.html' %}
+  </main>
+  {{ chart_script|safe }}
+  <script>
+    (() => {
+      const plotId = {{ scatter_id|tojson }};
+      const detail = document.getElementById("ostim-point-detail");
+      let frames = 0;
+      function attach() {
+        const view = window.Bokeh?.index[plotId];
+        const surface = view?.canvas_view?.events_el;
+        if (!surface) {
+          if (++frames < 600) requestAnimationFrame(attach);
+          return;
+        }
+        let start;
+        surface.addEventListener("pointerdown", event => {
+          start = [event.clientX, event.clientY];
+        }, {capture: true});
+        surface.addEventListener("pointerup", event => {
+          if (!start) return;
+          const movement = Math.hypot(event.clientX - start[0], event.clientY - start[1]);
+          start = null;
+          if (event.button !== 0 || movement > 5) return;
+          const rect = surface.getBoundingClientRect();
+          const x = event.clientX - rect.left;
+          const y = event.clientY - rect.top;
+          const frame = view.frame;
+          if (!frame.bbox.contains(x, y)) return;
+          let nearest = null;
+          let limit = 10 ** 2;
+          view.model.renderers.forEach((renderer, region) => {
+            if (!renderer.visible) return;
+            const {dq, dv} = renderer.data_source.data;
+            dq.forEach((quality, i) => {
+              const distance = (frame.x_scale.compute(quality) - x) ** 2 +
+                               (frame.y_scale.compute(dv[i]) - y) ** 2;
+              if (distance < limit) {
+                limit = distance;
+                nearest = region + "-" + i;
+              }
+            });
+          });
+          if (nearest === null) return;
+          const template = document.getElementById("ostim-point-" + nearest);
+          detail.replaceChildren(template.content.cloneNode(true));
+        }, {capture: true});
+      }
+      attach();
+    })();
+  </script>
+  <footer class="site-footer">{{ t.footer_text }}</footer>
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+</body>
+</html>

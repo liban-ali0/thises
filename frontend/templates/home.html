@@ -5,14 +5,21 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{{ t.home_title }}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/explore.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/services.css') }}">
+  {{ bokeh_cdn|safe }}
 </head>
 <body>
 
   <header class="site-header">
     <a href="/"><img src="{{ url_for('static', filename='img/ostim_logo.png') }}" alt="Ostim TU logo" class="logo"></a>
     <nav>
-      <a href="/">{{ t.nav_home }}</a>
+      <a href="/" aria-current="page">{{ t.nav_home }}</a>
       <a href="/services">{{ t.nav_services }}</a>
+      <a href="{{ url_for('explore') }}">{{ explore_nav }}</a>
+      <a href="{{ url_for('rankings') }}">{{ rankings_nav }}</a>
+      <a href="{{ url_for('coverage') }}">{{ comparison_nav }}</a>
+      <a href="{{ url_for('methodology') }}">{{ t.nav_methodology }}</a>
       <a href="/analytics">{{ t.nav_analytics }}</a>
       <div class="lang-toggle">
         <a href="{{ url_for('set_language', lang='en') }}" class="lang-btn {% if lang == 'en' %}active{% endif %}">EN</a>
@@ -23,7 +30,7 @@
 
   <section class="hero">
     <div class="hero-content">
-      <h1>{{ t.hero_title }}</h1>
+      <h1>{{ 'TÜBİTAK’ın 2021, 2023 ve 2026 verilerini karşılaştırın' if lang == 'tr' else 'Compare TÜBİTAK data for 2021, 2023 and 2026' }}</h1>
       <p>{{ t.hero_subtitle }}</p>
       <a href="{{ url_for('services') }}" class="btn btn-primary">{{ t.hero_button }}</a>
     </div>
@@ -43,13 +50,19 @@
     </div>
     <div class="feature-card">
       <h3>{{ t.feature_comparison }}</h3>
-      <p>{{ t.feature_comparison_desc }}</p>
+      <p>{{ '2021, 2023 ve 2026 verilerini birlikte inceleyin.' if lang == 'tr' else 'Explore the 2021, 2023 and 2026 data together.' }}</p>
     </div>
     <div class="feature-card">
       <h3>{{ t.feature_filter }}</h3>
       <p>{{ t.feature_filter_desc }}</p>
     </div>
   </section>
+
+  <main class="explore services">
+    {% include 'year_charts.html' %}
+  </main>
+
+  <p class="more-link"><a href="{{ url_for('ostim_2026') }}">{{ 'OSTİM Teknik Üniversitesi — 2026 yetkinlik grafikleri' if lang == 'tr' else 'OSTİM Technical University — 2026 competence charts' }}</a></p>
 
   <footer class="site-footer">
     {{ t.footer_text }}

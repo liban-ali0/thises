@@ -1,0 +1,74 @@
+{# Used by Home (2026 only) and Services (all years). services.js fills it. #}
+    <div class="controls">
+      <div><label for="field">{{ x.field }}</label><select id="field"></select></div>
+      <div><label for="subfield">{{ x.subfield }}</label><select id="subfield"></select></div>
+      {% if page.years|length > 1 %}
+      <div role="group" aria-labelledby="show-years">
+        <span class="label" id="show-years">{{ x.years_shown }}</span>
+        <div class="segment">
+          {% for year, mark in [(2021, '●'), (2023, '▲'), (2026, '◆')] %}
+          <button type="button" data-show-year="{{ year }}" aria-pressed="true"><span class="mark mark-{{ year }}" aria-hidden="true">{{ mark }}</span>{{ year }}</button>
+          {% endfor %}
+        </div>
+        <p class="hint" id="years-note" role="status"></p>
+      </div>
+      {% endif %}
+      <div role="group" aria-labelledby="scale-label">
+        <span class="label" id="scale-label">{{ x.scale }}</span>
+        <div class="segment">
+          <button type="button" data-scale="fit" aria-pressed="true">{{ x.scale_fit }}</button>
+          <button type="button" data-scale="full" aria-pressed="false">{{ x.scale_full }}</button>
+        </div>
+      </div>
+      <div class="guides"><span class="label" aria-hidden="true">&nbsp;</span><label class="check"><input type="checkbox" id="guides">{{ x.guides }}</label></div>
+      {% if lang == 'en' %}<p class="names-note">{{ x.field_names }}</p>{% endif %}
+    </div>
+    <p class="notice" id="field-notice" role="status" hidden></p>
+
+    {% if page.years|length > 1 %}<section class="across" id="across" aria-live="polite"></section>{% endif %}
+
+    {% for year in page.years %}
+    <section class="year-section" id="chart-{{ year }}" aria-labelledby="heading-{{ year }}">
+      <h2 id="heading-{{ year }}"><span class="mark mark-{{ year }}" aria-hidden="true">{{ {2021: "●", 2023: "▲", 2026: "◆"}[year] }}</span>{{ year }}</h2>
+      <p class="muted" id="about-{{ year }}"></p>
+      {% if page.years|length == 1 %}<p><a id="all-years" href="{{ url_for('services') }}">{{ x.all_years }}</a></p>{% endif %}
+      <p class="notice" id="empty-{{ year }}" hidden></p>
+      <div class="year-body" id="body-{{ year }}">
+        <div class="year-layout">
+          <div>
+            <div id="figure-{{ year }}" role="group">{{ charts[year|string]|safe }}</div>
+            <div class="table-scroll"><table class="data-table subs">
+              <caption class="sr-only" id="caption-{{ year }}"></caption>
+              <thead><tr><th scope="col">{{ x.no }}</th>{% for key, label in [("label", x.sub), ("q", x.quality), ("v", x.volume), ("mp", "MP")] %}<th scope="col"{% if key != "label" %} class="num"{% endif %}><button type="button" data-column="{{ key }}">{{ label }}</button></th>{% endfor %}</tr></thead>
+              <tbody id="rows-{{ year }}"></tbody>
+              <tfoot id="averages-{{ year }}"></tfoot>
+            </table></div>
+            <button type="button" class="download" data-csv="{{ year }}">{{ x.download }}</button>
+          </div>
+          <div class="detail" id="detail-{{ year }}" tabindex="-1"></div>
+        </div>
+        {% if year == 2023 %}<aside id="footnote-2023" hidden></aside>{% endif %}
+      </div>
+    </section>
+    {% endfor %}
+
+    <section class="year-section sources">
+      <h2>{{ x.data_title }}</h2>
+      <ul>
+        {% for year, online in [(2021, report21), (2023, report23), (2026, report26)] %}
+        <li><strong>{{ year }}</strong>
+          <a href="{{ url_for('static', filename='competence-' ~ year ~ '.xlsx') }}" download>{{ x.excel }}</a>
+          <a href="{{ url_for('static', filename='reports/tubitak-' ~ year ~ '.pdf') }}">{{ x.pdf }}</a>
+          <a href="{{ online }}">{{ x.online }}</a></li>
+        {% endfor %}
+      </ul>
+      <p><a href="{{ url_for('methodology') }}#panel-2021">{{ t.panel_2021_source }}</a> · <a href="{{ charts26 }}">{{ 'TÜBİTAK alan grafikleri' if lang == 'tr' else 'TÜBİTAK field charts' }}</a> · <a href="{{ url_for('universities_2026') }}">{{ '2026 üniversite listeleri' if lang == 'tr' else '2026 university lists' }}</a></p>
+    </section>
+
+  <script type="application/json" id="explore-data">{{ data|tojson }}</script>
+  <script type="application/json" id="explore-text">{{ dict(x, note23=t.report_rank_note, footnote=t.report_footnote, footnote_link=t.report_page, figure_link=t.report_source, method_link=t.panel_2021_source)|tojson }}</script>
+  <script type="application/json" id="services-page">{{ page|tojson }}</script>
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/services.js') }}"></script>
+  {{ chart_script|safe }}
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>

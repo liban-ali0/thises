@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ x.title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/explore.css') }}">
+  {{ bokeh_cdn|safe }}
+</head>
+<body>
+  <header class="site-header">
+    <a href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='img/ostim_logo.png') }}" alt="Ostim TU logo" class="logo"></a>
+    <nav>
+      <a href="{{ url_for('home') }}">{{ t.nav_home }}</a>
+      <a href="{{ url_for('services') }}">{{ t.nav_services }}</a>
+      <a href="{{ url_for('explore') }}" aria-current="page">{{ explore_nav }}</a>
+      <a href="{{ url_for('rankings') }}">{{ rankings_nav }}</a>
+      <a href="{{ url_for('coverage') }}">{{ comparison_nav }}</a>
+      <a href="{{ url_for('methodology') }}">{{ t.nav_methodology }}</a>
+      <a href="{{ url_for('analytics') }}">{{ t.nav_analytics }}</a>
+      <div class="lang-toggle">
+        <a href="{{ url_for('set_language', lang='en') }}" class="lang-btn {% if lang == 'en' %}active{% endif %}">EN</a>
+        <a href="{{ url_for('set_language', lang='tr') }}" class="lang-btn {% if lang == 'tr' %}active{% endif %}">TR</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="explore">
+    <h1>{{ x.title }}</h1>
+    <p>{{ x.intro }}</p>
+
+    <div class="controls">
+      <div role="group" aria-labelledby="years-label">
+        <span class="label" id="years-label">{{ x.years }}</span>
+        <div class="segment">
+          {% for year, mark in [(2021, '●'), (2023, '▲'), (2026, '◆')] %}
+          <button type="button" data-year="{{ year }}" aria-pressed="false"><span class="mark mark-{{ year }}" aria-hidden="true">{{ mark }}</span>{{ year }}</button>
+          {% endfor %}
+        </div>
+        <p class="hint" id="years-hint"></p>
+      </div>
+      <div role="group" aria-labelledby="view-label">
+        <span class="label" id="view-label">{{ x.view }}</span>
+        <div class="segment">
+          <button type="button" data-view="sub" aria-pressed="true">{{ x.view_sub }}</button>
+          <button type="button" data-view="uni" aria-pressed="false">{{ x.view_uni }}</button>
+        </div>
+      </div>
+      <div role="group" aria-labelledby="scale-label">
+        <span class="label" id="scale-label">{{ x.scale }}</span>
+        <div class="segment">
+          <button type="button" data-scale="fit" aria-pressed="true">{{ x.scale_fit }}</button>
+          <button type="button" data-scale="full" aria-pressed="false">{{ x.scale_full }}</button>
+        </div>
+      </div>
+      <div><label for="explore-field">{{ x.field }}</label><select id="explore-field"></select></div>
+      <div><label for="explore-sub">{{ x.subfield }}</label><select id="explore-sub"></select></div>
+      <div>
+        <label for="explore-uni">{{ x.university }}</label>
+        <input id="explore-uni" list="uni-names" placeholder="{{ x.uni_placeholder }}" autocomplete="off" aria-describedby="explore-error">
+        <datalist id="uni-names"></datalist>
+        <p id="explore-error" role="status"></p>
+      </div>
+      <div><span class="label">&nbsp;</span><button type="button" id="explore-clear">{{ x['clear'] }}</button></div>
+    </div>
+
+    <div class="explore-layout">
+      <div>
+        <div id="graph-sub">{{ div_sub|safe }}</div>
+        <div id="graph-uni" hidden>{{ div_uni|safe }}</div>
+        <p class="muted" id="explore-caption"></p>
+      </div>
+      <section id="explore-panel" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <script type="application/json" id="explore-data">{{ data|tojson }}</script>
+  <script type="application/json" id="explore-text">{{ x|tojson }}</script>
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/explore.js') }}"></script>
+  {{ chart_script|safe }}
+
+  <footer class="site-footer">{{ t.footer_text }}</footer>
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+</body>
+</html>

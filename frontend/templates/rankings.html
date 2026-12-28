@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ x.title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/explore.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='img/ostim_logo.png') }}" alt="Ostim TU logo" class="logo"></a>
+    <nav>
+      <a href="{{ url_for('home') }}">{{ t.nav_home }}</a>
+      <a href="{{ url_for('services') }}">{{ t.nav_services }}</a>
+      <a href="{{ url_for('explore') }}">{{ explore_nav }}</a>
+      <a href="{{ url_for('rankings') }}" aria-current="page">{{ rankings_nav }}</a>
+      <a href="{{ url_for('coverage') }}">{{ comparison_nav }}</a>
+      <a href="{{ url_for('methodology') }}">{{ t.nav_methodology }}</a>
+      <a href="{{ url_for('analytics') }}">{{ t.nav_analytics }}</a>
+      <div class="lang-toggle">
+        <a href="{{ url_for('set_language', lang='en') }}" class="lang-btn {% if lang == 'en' %}active{% endif %}">EN</a>
+        <a href="{{ url_for('set_language', lang='tr') }}" class="lang-btn {% if lang == 'tr' %}active{% endif %}">TR</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="explore">
+    <h1>{{ x.title }}</h1>
+    <div class="tabs" role="tablist">
+      {% for id in ['leaders', 'compare', 'table'] %}
+      <button type="button" role="tab" id="tab-{{ id }}" data-tab="{{ id }}" aria-controls="panel-{{ id }}" aria-selected="false">{{ x['tab_' ~ id] }}</button>
+      {% endfor %}
+    </div>
+    {% macro years(attribute, label, hint) %}
+      <div role="group" aria-label="{{ label }}">
+        <span class="label">{{ label }}</span>
+        <div class="segment">
+          {% for year, mark in [(2021, '●'), (2023, '▲'), (2026, '◆')] %}
+          <button type="button" {{ attribute }}="{{ year }}" aria-pressed="false"><span class="mark mark-{{ year }}" aria-hidden="true">{{ mark }}</span>{{ year }}</button>
+          {% endfor %}
+        </div>
+        {% if hint %}<p class="hint">{{ hint }}</p>{% endif %}
+      </div>
+    {% endmacro %}
+
+    <section id="panel-leaders" role="tabpanel" aria-labelledby="tab-leaders" hidden>
+      <div class="controls">
+        {{ years('data-year', x.year, '') }}
+        <div><label for="metric">{{ x.metric }}</label><select id="metric">
+          {% for id in ['listed', 'first', 'top3'] %}<option value="{{ id }}">{{ x['m_' ~ id] }}</option>{% endfor %}
+        </select></div>
+        <div><label for="field-leaders">{{ x.field }}</label><select id="field-leaders" data-field></select></div>
+      </div>
+      <p class="muted" id="leaders-about"></p>
+      <div class="key" id="leaders-key">
+        <span><i class="band-90"></i>{{ x.band90 }}</span><span><i class="band-75"></i>{{ x.band75 }}</span><span><i class="band-50"></i>{{ x.band50 }}</span>
+      </div>
+      <div class="table-scroll"><table class="data-table leaders">
+        <thead><tr><th scope="col">{{ x.rank }}</th><th scope="col">{{ x.university }}</th><th scope="col" colspan="2" id="leaders-metric"></th></tr></thead>
+        <tbody id="leaders-body"></tbody>
+      </table></div>
+      <p class="muted" id="leaders-note"></p>
+      <button type="button" class="link more" id="leaders-more"></button>
+    </section>
+
+    <section id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+      <div class="controls">
+        {% for id in ['a', 'b'] %}
+        <div><label for="uni-{{ id }}">{{ x['uni_' ~ id] }}</label>
+          <input id="uni-{{ id }}" list="uni-names" placeholder="{{ x.uni_placeholder }}" autocomplete="off" aria-describedby="error-{{ id }}">
+          <p class="error" id="error-{{ id }}" role="status"></p></div>
+        {% endfor %}
+        {{ years('data-compare-year', x.years, x.years_hint) }}
+        <div><label for="field-compare">{{ x.field }}</label><select id="field-compare" data-field></select></div>
+        <div><span class="label">&nbsp;</span><label class="check"><input type="checkbox" id="only-both">{{ x.only_both }}</label></div>
+      </div>
+      <div id="compare-result" aria-live="polite"></div>
+    </section>
+
+    <section id="panel-table" role="tabpanel" aria-labelledby="tab-table" hidden>
+      <div class="controls">
+        <div><label for="table-search">{{ x.search }}</label><input type="search" id="table-search" placeholder="{{ x.search_hint }}"></div>
+        <div><label for="field-table">{{ x.field }}</label><select id="field-table" data-field></select></div>
+      </div>
+      <p class="muted">{{ x.table_about }}</p>
+      <p class="muted" id="table-count" role="status"></p>
+      <div class="table-scroll"><table class="data-table sheet">
+        <thead><tr>
+          {% for key, label in [('no', x.no), ('label', x.subfield), ('field', x.field), ('listed', x.listed_of), ('share', x.share), ('band90', x.band90), ('band75', x.band75), ('band50', x.band50)] %}
+          <th scope="col" data-sort="{{ key }}"><button type="button">{{ label }} <span aria-hidden="true"></span></button></th>
+          {% endfor %}
+        </tr></thead>
+        <tbody id="table-body"></tbody>
+      </table></div>
+    </section>
+    <datalist id="uni-names"></datalist>
+  </main>
+
+  <script type="application/json" id="explore-data">{{ data|tojson }}</script>
+  <script type="application/json" id="explore-text">{{ x|tojson }}</script>
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/rankings.js') }}"></script>
+
+  <footer class="site-footer">{{ t.footer_text }}</footer>
+</body>
+</html>

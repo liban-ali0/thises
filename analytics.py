@@ -1,11 +1,11 @@
 import sqlite3
 import os
 from datetime import datetime, timedelta
-from functools import wraps
-import requests
+from ipaddress import ip_address as parse_address
 from flask import request, g
 
 DB_PATH = os.path.join(os.path.dirname(__file__), 'analytics.db')
+PAGE_PATHS = ('/', '/services')
 
 def get_db():
     """Get database connection."""
@@ -53,118 +53,100 @@ def init_db():
     conn.commit()
     conn.close()
 
-def get_geolocation(ip_address):
-    """Get geolocation data for an IP address using ip-api.com (free, no key required)."""
-    # Skip localhost/private IPs
-    if ip_address in ('127.0.0.1', 'localhost', '::1') or ip_address.startswith('192.168.') or ip_address.startswith('10.'):
-        return {
-            'country': 'Local',
-            'country_code': 'LO',
-            'city': 'Local',
-            'region': 'Local'
-        }
-
+def location_labels(address):
+    """Classify private addresses locally and leave other locations unknown."""
     try:
-        response = requests.get(f'http://ip-api.com/json/{ip_address}', timeout=2)
-        if response.status_code == 200:
-            data = response.json()
-            if data.get('status') == 'success':
-                return {
-                    'country': data.get('country', 'Unknown'),
-                    'country_code': data.get('countryCode', 'XX'),
-                    'city': data.get('city', 'Unknown'),
-                    'region': data.get('regionName', 'Unknown')
-                }
-    except Exception:
-        pass
+        local = parse_address(address).is_private
+    except ValueError:
+        local = False
+    if local:
+        return 'Local', 'LO', 'Local', 'Local'
+    return 'Unknown', 'XX', 'Unknown', 'Unknown'
 
-    return {
-        'country': 'Unknown',
-        'country_code': 'XX',
-        'city': 'Unknown',
-        'region': 'Unknown'
-    }
 
 def log_visit():
     """Log a visit to the database."""
-    # Skip static files, analytics page, and language switching
-    if (request.path.startswith('/static') or
-        request.path == '/analytics' or
-        request.path.startswith('/set-language')):
+    if request.method != 'GET' or request.path not in PAGE_PATHS:
         return
 
-    ip_address = request.headers.get('X-Forwarded-For', request.remote_addr)
-    if ip_address:
-        ip_address = ip_address.split(',')[0].strip()
+    ip_address = request.remote_addr or ''
+    if ip_address in ('127.0.0.1', '::1'):
+        ip_address = request.headers.get('X-Real-IP', ip_address)
 
     user_agent = request.headers.get('User-Agent', '')
     path = request.path
     referrer = request.headers.get('Referer', '')
 
-    # Get geolocation
-    geo = get_geolocation(ip_address)
+    country, country_code, city, region = location_labels(ip_address)
 
     db = get_db()
     db.execute('''
         INSERT INTO visits (ip_address, user_agent, path, referrer, country, country_code, city, region)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-    ''', (ip_address, user_agent, path, referrer, geo['country'], geo['country_code'], geo['city'], geo['region']))
+    ''', (ip_address, user_agent, path, referrer, country, country_code, city, region))
     db.commit()
 
 def get_analytics_data():
     """Get analytics summary data."""
     db = get_db()
 
+    def page_query(sql, parameters=()):
+        return db.execute(
+            "WITH page_visits AS (SELECT * FROM visits WHERE path IN (?, ?)) " + sql,
+            (*PAGE_PATHS, *parameters),
+        )
+
     # Total visits
-    total_visits = db.execute('SELECT COUNT(*) as count FROM visits').fetchone()['count']
+    total_visits = page_query('SELECT COUNT(*) as count FROM page_visits').fetchone()['count']
 
     # Unique visitors (by IP)
-    unique_visitors = db.execute('SELECT COUNT(DISTINCT ip_address) as count FROM visits').fetchone()['count']
+    unique_visitors = page_query('SELECT COUNT(DISTINCT ip_address) as count FROM page_visits').fetchone()['count']
 
     # Visits today
-    today = datetime.now().strftime('%Y-%m-%d')
-    visits_today = db.execute(
-        'SELECT COUNT(*) as count FROM visits WHERE DATE(timestamp) = ?', (today,)
+    local_date = datetime.now().date()
+    today = local_date.isoformat()
+    visits_today = page_query(
+        "SELECT COUNT(*) as count FROM page_visits WHERE DATE(timestamp, 'localtime') = ?", (today,)
     ).fetchone()['count']
 
     # Visits this week
-    week_ago = (datetime.now() - timedelta(days=7)).strftime('%Y-%m-%d')
-    visits_week = db.execute(
-        'SELECT COUNT(*) as count FROM visits WHERE DATE(timestamp) >= ?', (week_ago,)
+    week_ago = (local_date - timedelta(days=6)).isoformat()
+    visits_week = page_query(
+        "SELECT COUNT(*) as count FROM page_visits WHERE DATE(timestamp, 'localtime') BETWEEN ? AND ?", (week_ago, today)
     ).fetchone()['count']
 
     # Visits by country
-    countries = db.execute('''
+    countries = page_query('''
         SELECT country, country_code, COUNT(*) as count
-        FROM visits
+        FROM page_visits
         GROUP BY country, country_code
         ORDER BY count DESC
         LIMIT 20
     ''').fetchall()
 
     # Visits by page
-    pages = db.execute('''
+    pages = page_query('''
         SELECT path, COUNT(*) as count
-        FROM visits
+        FROM page_visits
         GROUP BY path
         ORDER BY count DESC
         LIMIT 10
     ''').fetchall()
 
     # Daily visits (last 30 days)
-    thirty_days_ago = (datetime.now() - timedelta(days=30)).strftime('%Y-%m-%d')
-    daily_visits = db.execute('''
-        SELECT DATE(timestamp) as date, COUNT(*) as count
-        FROM visits
-        WHERE DATE(timestamp) >= ?
-        GROUP BY DATE(timestamp)
+    thirty_days_ago = (local_date - timedelta(days=29)).isoformat()
+    daily_visits = page_query('''
+        SELECT DATE(timestamp, 'localtime') as date, COUNT(*) as count
+        FROM page_visits
+        WHERE DATE(timestamp, 'localtime') BETWEEN ? AND ?
+        GROUP BY DATE(timestamp, 'localtime')
         ORDER BY date
-    ''', (thirty_days_ago,)).fetchall()
+    ''', (thirty_days_ago, today)).fetchall()
 
     # Recent visits
-    recent_visits = db.execute('''
-        SELECT timestamp, ip_address, path, country, city
-        FROM visits
+    recent_visits = page_query('''
+        SELECT timestamp, path, country, city
+        FROM page_visits
         ORDER BY timestamp DESC
         LIMIT 20
     ''').fetchall()

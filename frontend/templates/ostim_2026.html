@@ -1,0 +1,20 @@
+<section class="year-section" id="ostim-2026">
+  <h2>{{ 'OSTİM Teknik Üniversitesi — 2026 bölge tablosu' if lang == 'tr' else 'OSTİM Technical University — 2026 quadrant table' }}</h2>
+  <p>{{ 'TÜBİTAK’ın alan grafiklerinde OSTİM Teknik Üniversitesinin puanı bulunan 32 alt alan gösterilir. Bölgeler, her alt alanın kendi ortancaları ve yuvarlanmamış puanlarla belirlenmiştir.' if lang == 'tr' else 'The table covers the 32 subfields with OSTİM Technical University scores in TÜBİTAK’s field charts. Quadrants are determined using the unrounded scores and medians for each subfield.' }}</p>
+  <p><a href="{{ charts26 }}">{{ 'TÜBİTAK alan grafikleri ve yöntem' if lang == 'tr' else 'TÜBİTAK field charts and methodology' }}</a> · <a href="{{ report26 }}">{{ 'TÜBİTAK 2026 raporu' if lang == 'tr' else 'TÜBİTAK 2026 report' }}</a></p>
+  <p>{{ 'Toplam puan, kalite ve hacim puanlarının toplamıdır. Türkiye sırası toplam puana, kalite sırası kalite puanına göre hesaplanır. X / N, TÜBİTAK’ın ilgili alt alan grafiğinde puanı yayımlanan N üniversite arasındaki sırayı gösterir. Eşit puanlar aynı sırayı alır.' if lang == 'tr' else 'The total score is the sum of quality and volume. The rank in Türkiye is based on the total score, and the quality rank on the quality score. X / N means rank X among the N universities with scores published in the TÜBİTAK chart for that subfield. Tied scores share a rank.' }}</p>
+  {% set names = ['Her iki ortancanın üstünde', 'Yalnız hacim ortancasının üstünde', 'Her iki ortancanın altında', 'Yalnız kalite ortancasının üstünde'] if lang == 'tr' else ['Above both medians', 'Above the volume median only', 'Below both medians', 'Above the quality median only'] %}
+  {% set headers = ['Ana alan', 'Alt alan', 'Kalite puanı (0–60)', 'Kalite ortancası', 'Hacim puanı (0–40)', 'Hacim ortancası', 'Toplam puan (0–100)', 'Türkiye sırası', 'Kalite sırası'] if lang == 'tr' else ['Main field', 'Subfield', 'Quality score (0–60)', 'Quality median', 'Volume score (0–40)', 'Volume median', 'Total score (0–100)', 'Rank in Türkiye', 'Quality rank'] %}
+  {% for group in ostim_regions %}
+    <h3><span class="quadrant quadrant-{{ loop.index }}" aria-hidden="true"></span>{{ loop.index ~ '. Bölge' if lang == 'tr' else 'Quadrant ' ~ loop.index }} — {{ names[loop.index0] }} ({{ group|length }})</h3>
+    <div class="table-scroll"><table class="data-table" aria-label="{{ names[loop.index0] }}">
+      <thead><tr>{% for header in headers %}<th scope="col">{{ header }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in group %}<tr>
+        <td>{{ row.field }}</td><th scope="row">{{ row.label }}</th>
+        <td>{{ row.ostim[0]|score }}</td><td>{{ row.quality|score }}</td>
+        <td>{{ row.ostim[1]|score }}</td><td>{{ row.volume|score }}</td>
+        <td>{{ row.total|score }}</td><td>{{ row.total_rank }} / {{ row.n }}</td><td>{{ row.quality_rank }} / {{ row.n }}</td>
+      </tr>{% endfor %}</tbody>
+    </table></div>
+  {% endfor %}
+</section>

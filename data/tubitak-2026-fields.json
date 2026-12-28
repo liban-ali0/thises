@@ -1,0 +1,1266 @@
+[
+  {
+    "field": "Bilgi ve İletişim Teknolojileri",
+    "label": "Bulut Bilişim",
+    "n": 39,
+    "quality": 17.561790099664115,
+    "volume": 8.971444480149342,
+    "ostim": null
+  },
+  {
+    "field": "Bilgi ve İletişim Teknolojileri",
+    "label": "Büyük Veri ve Veri Analitiği",
+    "n": 170,
+    "quality": 18.736088035106963,
+    "volume": 8.87994598896389,
+    "ostim": [
+      15.173508940672626,
+      6.574213662363162
+    ],
+    "total": 21.74772260303579,
+    "total_rank": 134,
+    "quality_rank": 129
+  },
+  {
+    "field": "Bilgi ve İletişim Teknolojileri",
+    "label": "Ekran Teknolojileri",
+    "n": 13,
+    "quality": 12.579864532019705,
+    "volume": 11.047183392231265,
+    "ostim": null
+  },
+  {
+    "field": "Bilgi ve İletişim Teknolojileri",
+    "label": "Fotonik",
+    "n": 35,
+    "quality": 20.679852770190287,
+    "volume": 9.044288459973865,
+    "ostim": [
+      23.538378248315688,
+      13.264705882352942
+    ],
+    "total": 36.80308413066863,
+    "total_rank": 12,
+    "quality_rank": 14
+  },
+  {
+    "field": "Bilgi ve İletişim Teknolojileri",
+    "label": "Genişbant Teknolojileri",
+    "n": 74,
+    "quality": 17.941050024316326,
+    "volume": 8.039330219963173,
+    "ostim": [
+      22.07022783004847,
+      7.547403183840349
+    ],
+    "total": 29.61763101388882,
+    "total_rank": 28,
+    "quality_rank": 22
+  },
+  {
+    "field": "Bilgi ve İletişim Teknolojileri",
+    "label": "Gömülü Sistemler",
+    "n": 28,
+    "quality": 19.261946202531647,
+    "volume": 10.249992604609819,
+    "ostim": null
+  },
+  {
+    "field": "Bilgi ve İletişim Teknolojileri",
+    "label": "Güç Elektroniği",
+    "n": 36,
+    "quality": 14.596958425152318,
+    "volume": 8.240209974998638,
+    "ostim": null
+  },
+  {
+    "field": "Bilgi ve İletişim Teknolojileri",
+    "label": "Kuantum Teknolojileri",
+    "n": 17,
+    "quality": 23.86875773761919,
+    "volume": 8.497422347951941,
+    "ostim": null
+  },
+  {
+    "field": "Bilgi ve İletişim Teknolojileri",
+    "label": "MEMS/NEMS/MOEMS ve Yarı İletken Tek.",
+    "n": 16,
+    "quality": 25.21584825414055,
+    "volume": 8.714542101065406,
+    "ostim": null
+  },
+  {
+    "field": "Bilgi ve İletişim Teknolojileri",
+    "label": "Modelleme ve Simülasyon",
+    "n": 167,
+    "quality": 17.941994767294347,
+    "volume": 7.90014298585144,
+    "ostim": [
+      33.17373499528132,
+      10.765143734738059
+    ],
+    "total": 43.93887873001938,
+    "total_rank": 15,
+    "quality_rank": 7
+  },
+  {
+    "field": "Bilgi ve İletişim Teknolojileri",
+    "label": "Nesnelerin İnterneti",
+    "n": 129,
+    "quality": 17.313097997838767,
+    "volume": 7.1106703028649605,
+    "ostim": [
+      16.181944864073696,
+      7.112474461333022
+    ],
+    "total": 23.294419325406718,
+    "total_rank": 74,
+    "quality_rank": 76
+  },
+  {
+    "field": "Bilgi ve İletişim Teknolojileri",
+    "label": "Robotik ve Mekatronik",
+    "n": 116,
+    "quality": 17.95814479838777,
+    "volume": 7.7240062212956095,
+    "ostim": [
+      12.05703422053232,
+      7.029802918884963
+    ],
+    "total": 19.086837139417284,
+    "total_rank": 96,
+    "quality_rank": 102
+  },
+  {
+    "field": "Bilgi ve İletişim Teknolojileri",
+    "label": "Siber Güvenlik",
+    "n": 108,
+    "quality": 17.77875942575406,
+    "volume": 7.5634989608854415,
+    "ostim": [
+      20.94967959341509,
+      5.121695664150158
+    ],
+    "total": 26.07137525756525,
+    "total_rank": 52,
+    "quality_rank": 33
+  },
+  {
+    "field": "Bilgi ve İletişim Teknolojileri",
+    "label": "Yapay Zeka ve Makina Öğrenmesi",
+    "n": 157,
+    "quality": 17.87140741158713,
+    "volume": 8.552112898852705,
+    "ostim": [
+      21.070378058975265,
+      9.338257917967116
+    ],
+    "total": 30.40863597694238,
+    "total_rank": 51,
+    "quality_rank": 48
+  },
+  {
+    "field": "Biyokimya, Genetik ve Moleküler Biyoloji",
+    "label": "Biyokimya, Genetik ve Moleküler Biyoloji",
+    "n": 162,
+    "quality": 19.791586730800695,
+    "volume": 8.849187260540146,
+    "ostim": null
+  },
+  {
+    "field": "Enerji",
+    "label": "Biyoenerji",
+    "n": 91,
+    "quality": 17.797941978445955,
+    "volume": 8.216109544181254,
+    "ostim": null
+  },
+  {
+    "field": "Enerji",
+    "label": "Elektrik Güç Dönüşümü, Elektrik İletim ve Dağıtımı",
+    "n": 62,
+    "quality": 18.504499855927886,
+    "volume": 8.163892215002413,
+    "ostim": null
+  },
+  {
+    "field": "Enerji",
+    "label": "Enerji Depolama",
+    "n": 110,
+    "quality": 18.879585531293934,
+    "volume": 8.283691883389299,
+    "ostim": [
+      8.286625077077076,
+      5.197125768056084
+    ],
+    "total": 13.48375084513316,
+    "total_rank": 108,
+    "quality_rank": 109
+  },
+  {
+    "field": "Enerji",
+    "label": "Enerji Verimliliği",
+    "n": 140,
+    "quality": 18.072979908124818,
+    "volume": 7.780221206482439,
+    "ostim": [
+      13.617954545353136,
+      9.245063720417726
+    ],
+    "total": 22.86301826577086,
+    "total_rank": 94,
+    "quality_rank": 106
+  },
+  {
+    "field": "Enerji",
+    "label": "Fosil Yakıtlar: Kömür",
+    "n": 41,
+    "quality": 18.996766337414037,
+    "volume": 9.168936083614495,
+    "ostim": null
+  },
+  {
+    "field": "Enerji",
+    "label": "Güneş Enerjisi",
+    "n": 152,
+    "quality": 18.411490516328467,
+    "volume": 8.935170641244614,
+    "ostim": [
+      10.374577582198079,
+      6.946330914158374
+    ],
+    "total": 17.320908496356452,
+    "total_rank": 140,
+    "quality_rank": 143
+  },
+  {
+    "field": "Enerji",
+    "label": "Hidroelektrik ve Jeotermal",
+    "n": 45,
+    "quality": 15.818397928913374,
+    "volume": 8.832347251320648,
+    "ostim": null
+  },
+  {
+    "field": "Enerji",
+    "label": "Hidrojen Teknolojileri",
+    "n": 79,
+    "quality": 17.993496529520222,
+    "volume": 7.966528842628068,
+    "ostim": null
+  },
+  {
+    "field": "Enerji",
+    "label": "Karbon Yakalama Teknolojileri",
+    "n": 28,
+    "quality": 22.37959735431609,
+    "volume": 9.16169376230265,
+    "ostim": null
+  },
+  {
+    "field": "Enerji",
+    "label": "Nükleer Enerji",
+    "n": 118,
+    "quality": 16.122315513433932,
+    "volume": 8.589927486567822,
+    "ostim": null
+  },
+  {
+    "field": "Enerji",
+    "label": "Petrol ve Doğalgaz",
+    "n": 38,
+    "quality": 17.839734187774386,
+    "volume": 7.817553553774726,
+    "ostim": null
+  },
+  {
+    "field": "Enerji",
+    "label": "Rüzgâr Enerjisi",
+    "n": 82,
+    "quality": 13.220235299328488,
+    "volume": 7.014790783303549,
+    "ostim": null
+  },
+  {
+    "field": "Enerji",
+    "label": "Yakıt Pilleri",
+    "n": 47,
+    "quality": 18.0875921191734,
+    "volume": 9.645832965857267,
+    "ostim": null
+  },
+  {
+    "field": "Fizik",
+    "label": "Astronomi ve Astrofizik",
+    "n": 46,
+    "quality": 17.71051411930486,
+    "volume": 6.771448082978582,
+    "ostim": null
+  },
+  {
+    "field": "Fizik",
+    "label": "Atomik, Moleküler Fizik ve Optik",
+    "n": 164,
+    "quality": 17.258195715449766,
+    "volume": 8.698200921598696,
+    "ostim": [
+      21.20374041196242,
+      12.12069076133447
+    ],
+    "total": 33.324431173296894,
+    "total_rank": 50,
+    "quality_rank": 54
+  },
+  {
+    "field": "Fizik",
+    "label": "Deneysel Fizik",
+    "n": 167,
+    "quality": 17.48744714007309,
+    "volume": 8.622388042522346,
+    "ostim": [
+      19.99563193608293,
+      7.030833685067159
+    ],
+    "total": 27.026465621150088,
+    "total_rank": 81,
+    "quality_rank": 68
+  },
+  {
+    "field": "Fizik",
+    "label": "Parçacık ve Nükleer Fizik",
+    "n": 128,
+    "quality": 14.002811123925891,
+    "volume": 5.855483021827045,
+    "ostim": null
+  },
+  {
+    "field": "Fizik",
+    "label": "Yoğun Madde Fiziği",
+    "n": 139,
+    "quality": 18.10533816569872,
+    "volume": 9.79127882444468,
+    "ostim": null
+  },
+  {
+    "field": "Fizik",
+    "label": "Yüzeyler ve Arayüzler",
+    "n": 110,
+    "quality": 18.240787279654732,
+    "volume": 8.781766634229097,
+    "ostim": null
+  },
+  {
+    "field": "Fizik",
+    "label": "İstatistiksel ve Doğrusal Olmayan Fizik",
+    "n": 78,
+    "quality": 17.245719423954057,
+    "volume": 6.948005485100433,
+    "ostim": [
+      26.19548186834844,
+      15.25
+    ],
+    "total": 41.44548186834844,
+    "total_rank": 13,
+    "quality_rank": 13
+  },
+  {
+    "field": "Gıda, Tarım ve Hayvancılık",
+    "label": "Bahçe Bitkileri",
+    "n": 88,
+    "quality": 18.852644555242076,
+    "volume": 8.077153330912367,
+    "ostim": null
+  },
+  {
+    "field": "Gıda, Tarım ve Hayvancılık",
+    "label": "Beslenme, Diyetetik ve Sağlık",
+    "n": 163,
+    "quality": 14.76255082866057,
+    "volume": 7.710002401648897,
+    "ostim": null
+  },
+  {
+    "field": "Gıda, Tarım ve Hayvancılık",
+    "label": "Bitki Koruma",
+    "n": 38,
+    "quality": 19.968079918477976,
+    "volume": 18.594958535651436,
+    "ostim": null
+  },
+  {
+    "field": "Gıda, Tarım ve Hayvancılık",
+    "label": "Gıda Biyoteknolojisi",
+    "n": 108,
+    "quality": 14.585052137588924,
+    "volume": 8.239825775234108,
+    "ostim": null
+  },
+  {
+    "field": "Gıda, Tarım ve Hayvancılık",
+    "label": "Gıda Güvenliği, Hijyeni ve Sanitasyonu",
+    "n": 116,
+    "quality": 19.270491777177526,
+    "volume": 8.92108214285972,
+    "ostim": null
+  },
+  {
+    "field": "Gıda, Tarım ve Hayvancılık",
+    "label": "Gıda İşleme ve Üretim Teknolojileri",
+    "n": 144,
+    "quality": 18.657780865239445,
+    "volume": 8.181235528613847,
+    "ostim": null
+  },
+  {
+    "field": "Gıda, Tarım ve Hayvancılık",
+    "label": "Hayvan Besleme, Hayvan Yetiştirme ve Yetiştirme Hastalıkları",
+    "n": 66,
+    "quality": 17.74360927976566,
+    "volume": 9.681986485831754,
+    "ostim": null
+  },
+  {
+    "field": "Gıda, Tarım ve Hayvancılık",
+    "label": "Su Ürünleri Yetiştiriciliği",
+    "n": 38,
+    "quality": 19.20533342939727,
+    "volume": 10.983136235264869,
+    "ostim": null
+  },
+  {
+    "field": "Gıda, Tarım ve Hayvancılık",
+    "label": "Tarla Bitkileri",
+    "n": 90,
+    "quality": 18.64322844005887,
+    "volume": 8.150142693804256,
+    "ostim": null
+  },
+  {
+    "field": "Gıda, Tarım ve Hayvancılık",
+    "label": "Toprak ve Bitki Besleme",
+    "n": 94,
+    "quality": 19.349728381755245,
+    "volume": 9.342732291677613,
+    "ostim": null
+  },
+  {
+    "field": "Havacılık ve Uzay",
+    "label": "Hava Araçları Tasarımı, Testi ve Performansı",
+    "n": 138,
+    "quality": 16.97972062647447,
+    "volume": 7.112679217760382,
+    "ostim": [
+      12.48547542005672,
+      5.952733923990392
+    ],
+    "total": 18.43820934404711,
+    "total_rank": 112,
+    "quality_rank": 114
+  },
+  {
+    "field": "Havacılık ve Uzay",
+    "label": "Uzay ve Gezegen Bilimi",
+    "n": 74,
+    "quality": 15.265796598518694,
+    "volume": 6.947589336569655,
+    "ostim": null
+  },
+  {
+    "field": "Havacılık ve Uzay",
+    "label": "Yer Gözlem, Uydu ve Fırlatma Teknolojileri",
+    "n": 107,
+    "quality": 15.79795204795205,
+    "volume": 7.176716745475969,
+    "ostim": null
+  },
+  {
+    "field": "Kimya",
+    "label": "Analitik Kimya ve Spektroskopi",
+    "n": 153,
+    "quality": 16.66094092426422,
+    "volume": 7.967508116023811,
+    "ostim": [
+      23.36259851643458,
+      4.757974034843064
+    ],
+    "total": 28.120572551277647,
+    "total_rank": 55,
+    "quality_rank": 24
+  },
+  {
+    "field": "Kimya",
+    "label": "Elektrokimya",
+    "n": 102,
+    "quality": 18.492366320817233,
+    "volume": 8.010397779274893,
+    "ostim": null
+  },
+  {
+    "field": "Kimya",
+    "label": "Fizikokimya ve Teorik Kimya",
+    "n": 153,
+    "quality": 19.53010246955925,
+    "volume": 9.477416283730136,
+    "ostim": null
+  },
+  {
+    "field": "Kimya",
+    "label": "Organik Kimya",
+    "n": 153,
+    "quality": 19.39294174111871,
+    "volume": 9.564252222225472,
+    "ostim": null
+  },
+  {
+    "field": "Kimya",
+    "label": "İnorganik Kimya",
+    "n": 146,
+    "quality": 19.23683873205635,
+    "volume": 9.13609753733525,
+    "ostim": null
+  },
+  {
+    "field": "Kimya Mühendisliği",
+    "label": "Akışkan Dinamiği ve Isı/Kütle Transferi",
+    "n": 157,
+    "quality": 15.37425771678152,
+    "volume": 8.682064743038378,
+    "ostim": [
+      22.44259058437715,
+      7.579024701879138
+    ],
+    "total": 30.02161528625629,
+    "total_rank": 47,
+    "quality_rank": 29
+  },
+  {
+    "field": "Kimya Mühendisliği",
+    "label": "Biyomühendislik",
+    "n": 143,
+    "quality": 18.75048540761196,
+    "volume": 9.09637006922226,
+    "ostim": null
+  },
+  {
+    "field": "Kimya Mühendisliği",
+    "label": "Endüstriyel Biyoteknoloji",
+    "n": 133,
+    "quality": 17.99956383715219,
+    "volume": 8.650881043026272,
+    "ostim": null
+  },
+  {
+    "field": "Kimya Mühendisliği",
+    "label": "Filtrasyon ve Ayırma",
+    "n": 39,
+    "quality": 17.11263256393381,
+    "volume": 11.40740546358087,
+    "ostim": null
+  },
+  {
+    "field": "Kimya Mühendisliği",
+    "label": "Kataliz",
+    "n": 110,
+    "quality": 20.053381895894432,
+    "volume": 8.940999006264226,
+    "ostim": null
+  },
+  {
+    "field": "Kimya Mühendisliği",
+    "label": "Proses Kimyası ve Teknolojisi",
+    "n": 154,
+    "quality": 18.82834689681193,
+    "volume": 8.098583289268616,
+    "ostim": [
+      15.69997277975845,
+      4.977833218866131
+    ],
+    "total": 20.67780599862458,
+    "total_rank": 129,
+    "quality_rank": 110
+  },
+  {
+    "field": "Madencilik",
+    "label": "Madencilik Teknolojileri",
+    "n": 38,
+    "quality": 20.423286499920295,
+    "volume": 9.462068188790072,
+    "ostim": null
+  },
+  {
+    "field": "Makine-İmalat",
+    "label": "Akışkan Gücü, Dinamiği ve Akışkan Makineleri",
+    "n": 114,
+    "quality": 16.070029658718262,
+    "volume": 7.489347745609425,
+    "ostim": null
+  },
+  {
+    "field": "Makine-İmalat",
+    "label": "Eklemeli İmalat",
+    "n": 129,
+    "quality": 16.71714904651023,
+    "volume": 6.940498571345381,
+    "ostim": [
+      11.58241401687216,
+      5.777934886586298
+    ],
+    "total": 17.36034890345846,
+    "total_rank": 101,
+    "quality_rank": 104
+  },
+  {
+    "field": "Makine-İmalat",
+    "label": "Enerji Sistemleri ve Yakıt/Yanma",
+    "n": 9,
+    "quality": 26.35790275663185,
+    "volume": 9.100300807178515,
+    "ostim": null
+  },
+  {
+    "field": "Makine-İmalat",
+    "label": "Fabrika Otomasyon Sistemleri",
+    "n": 49,
+    "quality": 17.10577518579686,
+    "volume": 9.74728571745726,
+    "ostim": null
+  },
+  {
+    "field": "Makine-İmalat",
+    "label": "Geleneksel İmalat Teknolojileri",
+    "n": 106,
+    "quality": 15.836800049889671,
+    "volume": 9.270565250299573,
+    "ostim": null
+  },
+  {
+    "field": "Makine-İmalat",
+    "label": "Makina Tasarımı ve İmalatı",
+    "n": 57,
+    "quality": 17.1874362244898,
+    "volume": 8.42747490248004,
+    "ostim": null
+  },
+  {
+    "field": "Malzeme Bilimleri",
+    "label": "Biyomalzeme",
+    "n": 137,
+    "quality": 18.05940321652248,
+    "volume": 8.455480206769526,
+    "ostim": null
+  },
+  {
+    "field": "Malzeme Bilimleri",
+    "label": "Metaller ve Alaşımlar",
+    "n": 133,
+    "quality": 15.75659370310138,
+    "volume": 8.312051074630535,
+    "ostim": null
+  },
+  {
+    "field": "Malzeme Bilimleri",
+    "label": "Polimer ve Plastikler",
+    "n": 154,
+    "quality": 20.552987474410116,
+    "volume": 7.47787966389285,
+    "ostim": [
+      20.43255010097872,
+      6.686551420370469
+    ],
+    "total": 27.119101521349187,
+    "total_rank": 91,
+    "quality_rank": 80
+  },
+  {
+    "field": "Malzeme Bilimleri",
+    "label": "Seramik ve Kompozitler",
+    "n": 140,
+    "quality": 17.70422980224404,
+    "volume": 9.067246855342475,
+    "ostim": null
+  },
+  {
+    "field": "Malzeme Bilimleri",
+    "label": "Yüzey, Kaplama ve Filmler",
+    "n": 150,
+    "quality": 16.687648978605996,
+    "volume": 9.014848515834164,
+    "ostim": [
+      15.76181063122923,
+      5.530228918965943
+    ],
+    "total": 21.29203955019517,
+    "total_rank": 107,
+    "quality_rank": 81
+  },
+  {
+    "field": "Matematik",
+    "label": "Matematik",
+    "n": 161,
+    "quality": 18.14894005261817,
+    "volume": 9.641842846109022,
+    "ostim": [
+      31.68401518869921,
+      13.20283797094312
+    ],
+    "total": 44.88685315964233,
+    "total_rank": 19,
+    "quality_rank": 13
+  },
+  {
+    "field": "Ormancılık",
+    "label": "Ormancılık ve Orman Mühendisliği",
+    "n": 90,
+    "quality": 16.76308112041908,
+    "volume": 6.883617506007763,
+    "ostim": null
+  },
+  {
+    "field": "Otomotiv",
+    "label": "Elektrikli ve Hibrit Araç Teknolojileri",
+    "n": 106,
+    "quality": 16.258043396671304,
+    "volume": 7.7553758405206175,
+    "ostim": [
+      9.370597234410948,
+      7.406512030694941
+    ],
+    "total": 16.77710926510589,
+    "total_rank": 89,
+    "quality_rank": 97
+  },
+  {
+    "field": "Otomotiv",
+    "label": "Otomotiv Malzeme Teknolojileri",
+    "n": 57,
+    "quality": 16.2771718488271,
+    "volume": 8.428508657420636,
+    "ostim": null
+  },
+  {
+    "field": "Otomotiv",
+    "label": "İçten Yanmalı Motor ve Motor Aktarma Organları",
+    "n": 59,
+    "quality": 15.38569019435542,
+    "volume": 8.236318103216568,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Aşı Teknolojileri",
+    "n": 134,
+    "quality": 14.393007443843585,
+    "volume": 7.414261773435495,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Biyomedikal Ekipman Teknolojileri",
+    "n": 119,
+    "quality": 15.25332986417316,
+    "volume": 7.7212014398697,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Sağlık Hizmetleri ve Epidemiyoloji",
+    "n": 171,
+    "quality": 17.50319328819766,
+    "volume": 8.402131111408481,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Acil ve Yoğun Bakım",
+    "n": 97,
+    "quality": 14.96919324956723,
+    "volume": 8.997882125742715,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Akciğer ve Solunum Tıbbı",
+    "n": 89,
+    "quality": 16.35508721324683,
+    "volume": 8.071717903292589,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Dermatoloji",
+    "n": 108,
+    "quality": 17.542278394705434,
+    "volume": 8.831008039809838,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Embriyoloji",
+    "n": 9,
+    "quality": 18.12559600400735,
+    "volume": 11.93196520480882,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Endokrinoloji ve Metabolizma",
+    "n": 131,
+    "quality": 15.69080882352941,
+    "volume": 8.235186220729892,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Gastroenteroloji ve Hepatoloji",
+    "n": 81,
+    "quality": 15.32039050833065,
+    "volume": 8.547416285308136,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Geriatri ve Gerontoloji",
+    "n": 98,
+    "quality": 12.760917503520915,
+    "volume": 7.460213061853633,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Hematoloji",
+    "n": 95,
+    "quality": 15.19576137678692,
+    "volume": 7.305686125888309,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Histoloji",
+    "n": 97,
+    "quality": 12.31365134358628,
+    "volume": 8.607887884525368,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Kardiyoloji",
+    "n": 105,
+    "quality": 14.92918397187933,
+    "volume": 7.997810690088691,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Kulak Burun Boğaz",
+    "n": 113,
+    "quality": 15.76750737152485,
+    "volume": 8.67532412237679,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Nefroloji",
+    "n": 87,
+    "quality": 14.82087745239034,
+    "volume": 7.412140124002942,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Obstetrik ve Jinekoloji",
+    "n": 131,
+    "quality": 15.11226253227708,
+    "volume": 7.396328391922173,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Oftalmoloji",
+    "n": 94,
+    "quality": 15.15220978153968,
+    "volume": 8.52354037965108,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Onkoloji",
+    "n": 126,
+    "quality": 16.65544161200635,
+    "volume": 7.456374932522719,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Ortopedi",
+    "n": 144,
+    "quality": 16.57411828025669,
+    "volume": 8.019738823447812,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Patoloji",
+    "n": 113,
+    "quality": 14.77553083096879,
+    "volume": 7.631173967565425,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Pediatri",
+    "n": 117,
+    "quality": 16.95890064635023,
+    "volume": 6.853959307329679,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Psikiyatri",
+    "n": 165,
+    "quality": 13.77392541721627,
+    "volume": 7.452346067925696,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Radyoloji ve Görüntüleme",
+    "n": 130,
+    "quality": 11.464231499051234,
+    "volume": 6.855832921977057,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Romatoloji",
+    "n": 75,
+    "quality": 16.55072110207474,
+    "volume": 7.863830307515526,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Sinir Bilimi ve Beyin Araştırmaları",
+    "n": 130,
+    "quality": 17.58848113697738,
+    "volume": 7.894930573883485,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: Üroloji",
+    "n": 101,
+    "quality": 14.27102061368018,
+    "volume": 7.95338704564657,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: İmmünoloji",
+    "n": 165,
+    "quality": 16.62879835507402,
+    "volume": 7.887333767651332,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Temel ve Klinik Tıp Bilimleri: İç Hastalıklar",
+    "n": 96,
+    "quality": 15.046133744304473,
+    "volume": 7.642470548280393,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "Tıbbi Tanı Kitleri",
+    "n": 55,
+    "quality": 16.54540625303899,
+    "volume": 9.911607442264351,
+    "ostim": null
+  },
+  {
+    "field": "Sağlık",
+    "label": "İlaç Teknolojileri",
+    "n": 145,
+    "quality": 17.99771225687703,
+    "volume": 7.594317536903556,
+    "ostim": null
+  },
+  {
+    "field": "Sosyal ve Beşeri Bilimler",
+    "label": "Arkeoloji",
+    "n": 84,
+    "quality": 16.9621541681707,
+    "volume": 7.5932186975890055,
+    "ostim": null
+  },
+  {
+    "field": "Sosyal ve Beşeri Bilimler",
+    "label": "Coğrafya",
+    "n": 92,
+    "quality": 17.892823647123002,
+    "volume": 8.539797041957033,
+    "ostim": null
+  },
+  {
+    "field": "Sosyal ve Beşeri Bilimler",
+    "label": "Dil ve Edebiyat",
+    "n": 145,
+    "quality": 17.343202576692118,
+    "volume": 7.68741483703129,
+    "ostim": null
+  },
+  {
+    "field": "Sosyal ve Beşeri Bilimler",
+    "label": "Din Bilimleri",
+    "n": 113,
+    "quality": 15.979627740948493,
+    "volume": 7.024473440223601,
+    "ostim": null
+  },
+  {
+    "field": "Sosyal ve Beşeri Bilimler",
+    "label": "Eğitim",
+    "n": 160,
+    "quality": 22.502474923160726,
+    "volume": 9.225810097721373,
+    "ostim": null
+  },
+  {
+    "field": "Sosyal ve Beşeri Bilimler",
+    "label": "Felsefe",
+    "n": 85,
+    "quality": 15.53239938357781,
+    "volume": 6.520247178345157,
+    "ostim": null
+  },
+  {
+    "field": "Sosyal ve Beşeri Bilimler",
+    "label": "Hukuk",
+    "n": 110,
+    "quality": 17.635071739572616,
+    "volume": 8.722782438975898,
+    "ostim": null
+  },
+  {
+    "field": "Sosyal ve Beşeri Bilimler",
+    "label": "Kamu Yönetimi",
+    "n": 69,
+    "quality": 17.767223132917557,
+    "volume": 7.949941408885453,
+    "ostim": null
+  },
+  {
+    "field": "Sosyal ve Beşeri Bilimler",
+    "label": "Kentleşme, Şehir ve Bölge Planlama",
+    "n": 136,
+    "quality": 18.507489889314602,
+    "volume": 7.043053311011272,
+    "ostim": [
+      16.007822477650063,
+      5.302412383819969
+    ],
+    "total": 21.310234861470033,
+    "total_rank": 100,
+    "quality_rank": 88
+  },
+  {
+    "field": "Sosyal ve Beşeri Bilimler",
+    "label": "Kitle İletişimi ve Araçları",
+    "n": 144,
+    "quality": 18.696733873605144,
+    "volume": 7.845105866529098,
+    "ostim": [
+      25.877681627065613,
+      6.965605322744679
+    ],
+    "total": 32.84328694981029,
+    "total_rank": 39,
+    "quality_rank": 21
+  },
+  {
+    "field": "Sosyal ve Beşeri Bilimler",
+    "label": "Psikoloji",
+    "n": 174,
+    "quality": 18.716504128129756,
+    "volume": 8.537723856315672,
+    "ostim": null
+  },
+  {
+    "field": "Sosyal ve Beşeri Bilimler",
+    "label": "Sanat",
+    "n": 168,
+    "quality": 16.741950795813985,
+    "volume": 7.488736089250313,
+    "ostim": null
+  },
+  {
+    "field": "Sosyal ve Beşeri Bilimler",
+    "label": "Siyaset Bilimi ve Uluslararası İlişkiler",
+    "n": 111,
+    "quality": 19.36900884398742,
+    "volume": 7.383039371920258,
+    "ostim": null
+  },
+  {
+    "field": "Sosyal ve Beşeri Bilimler",
+    "label": "Sosyoloji",
+    "n": 151,
+    "quality": 20.365221971585267,
+    "volume": 7.8838265175838025,
+    "ostim": [
+      31.203701298701304,
+      5.28439472984796
+    ],
+    "total": 36.488096028549265,
+    "total_rank": 46,
+    "quality_rank": 19
+  },
+  {
+    "field": "Sosyal ve Beşeri Bilimler",
+    "label": "Tarih",
+    "n": 146,
+    "quality": 17.814956089142697,
+    "volume": 7.818599458165596,
+    "ostim": null
+  },
+  {
+    "field": "Sosyal ve Beşeri Bilimler",
+    "label": "İktisat",
+    "n": 157,
+    "quality": 19.31263786884894,
+    "volume": 8.46158903955398,
+    "ostim": [
+      28.815650432023055,
+      15.06118881118881
+    ],
+    "total": 43.87683924321186,
+    "total_rank": 30,
+    "quality_rank": 25
+  },
+  {
+    "field": "Sosyal ve Beşeri Bilimler",
+    "label": "İşletme",
+    "n": 167,
+    "quality": 21.67241970655106,
+    "volume": 9.681472104491228,
+    "ostim": [
+      22.61014086188207,
+      8.967836082455
+    ],
+    "total": 31.577976944337067,
+    "total_rank": 86,
+    "quality_rank": 73
+  },
+  {
+    "field": "Tekstil",
+    "label": "Tekstil Mühendisliği ve Teknolojileri",
+    "n": 26,
+    "quality": 19.579873673751955,
+    "volume": 10.097854000973639,
+    "ostim": null
+  },
+  {
+    "field": "Ulaştırma",
+    "label": "Deniz Araçları İmalatı ve Teknolojileri",
+    "n": 23,
+    "quality": 19.79174350916959,
+    "volume": 7.0869781579881295,
+    "ostim": null
+  },
+  {
+    "field": "Ulaştırma",
+    "label": "Raylı Sistemler ve Araç İmalatı",
+    "n": 54,
+    "quality": 16.789875000000002,
+    "volume": 7.167111107917972,
+    "ostim": null
+  },
+  {
+    "field": "Ulaştırma",
+    "label": "Ulaştırma ve Lojistik (Hava Ulaşımı dahil)",
+    "n": 132,
+    "quality": 16.476249609300794,
+    "volume": 7.306159717810299,
+    "ostim": [
+      20.10507572451436,
+      4.581966582864163
+    ],
+    "total": 24.687042307378523,
+    "total_rank": 60,
+    "quality_rank": 41
+  },
+  {
+    "field": "Çevre Bilimleri",
+    "label": "Arıtma Teknolojileri",
+    "n": 139,
+    "quality": 17.22250208608112,
+    "volume": 8.34323743612629,
+    "ostim": null
+  },
+  {
+    "field": "Çevre Bilimleri",
+    "label": "Deniz Bilimleri",
+    "n": 64,
+    "quality": 17.97962319022418,
+    "volume": 7.198739449087974,
+    "ostim": null
+  },
+  {
+    "field": "Çevre Bilimleri",
+    "label": "Entegre Havza Yönetimi",
+    "n": 72,
+    "quality": 16.46759012839551,
+    "volume": 11.135756321029254,
+    "ostim": null
+  },
+  {
+    "field": "Çevre Bilimleri",
+    "label": "Meteoroloji ve Atmosfer Bilimleri",
+    "n": 143,
+    "quality": 17.713748376077646,
+    "volume": 7.843199230149566,
+    "ostim": [
+      13.711486315353067,
+      6.006747218696191
+    ],
+    "total": 19.718233534049258,
+    "total_rank": 122,
+    "quality_rank": 115
+  },
+  {
+    "field": "Çevre Bilimleri",
+    "label": "Yer bilimleri",
+    "n": 148,
+    "quality": 17.64048560320266,
+    "volume": 7.28305749900345,
+    "ostim": null
+  },
+  {
+    "field": "İnşaat",
+    "label": "Mimarlık",
+    "n": 129,
+    "quality": 16.30756566685972,
+    "volume": 7.570115642029201,
+    "ostim": [
+      12.5790579020723,
+      5.123825721758992
+    ],
+    "total": 17.70288362383129,
+    "total_rank": 110,
+    "quality_rank": 95
+  },
+  {
+    "field": "İnşaat",
+    "label": "İnşaat Mühendisliği",
+    "n": 158,
+    "quality": 16.83920586573076,
+    "volume": 8.474783159196107,
+    "ostim": [
+      16.37109501114509,
+      5.418833462445812
+    ],
+    "total": 21.7899284735909,
+    "total_rank": 115,
+    "quality_rank": 89
+  }
+]

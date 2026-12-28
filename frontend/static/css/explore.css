@@ -1,0 +1,78 @@
+/* Shared by /explore and /rankings */
+.explore { padding: 2rem; max-width: 1640px; margin: 0 auto; }
+.explore h1 { font-size: clamp(1.8rem, 3vw, 2.4rem); letter-spacing: -.02em; margin-bottom: .4rem; }
+.muted { color: var(--ink-soft); font-size: .88rem; margin: .4rem 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 1.1rem 1.6rem; align-items: flex-start; padding: 1.25rem 1.4rem;
+            margin: 1.25rem 0; background: var(--surface); border-radius: var(--radius); }
+.controls label, .controls .label { display: block; font-weight: 600; font-size: .88rem; margin-bottom: .3rem; }
+.controls select, .controls input { height: 44px; padding: 0 .9rem; border: 1px solid #9fb0bd; border-radius: 10px;
+                                    font: inherit; background-color: #fff; width: 250px; max-width: 100%; }
+.controls select { appearance: none; padding-right: 2.4rem; text-overflow: ellipsis; background-repeat: no-repeat; background-position: right .85rem center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2300548a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E"); }
+.controls select:hover, .controls input:hover { border-color: var(--blue); }
+.segment { display: inline-flex; gap: 3px; padding: 3px; border-radius: 12px; background: var(--page); }
+.segment button { height: 38px; padding: 0 .95rem; font: inherit; font-weight: 600; cursor: pointer; color: var(--ink-soft);
+  background: transparent; border: 0; border-radius: 9px; transition: background-color .18s ease-out; }
+.segment button:hover:not(:disabled) { background: #dfe8ee; }
+.segment button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgb(8 48 76 / .22); }
+.segment button[aria-pressed="false"] .mark { opacity: .45; }
+#explore-clear { height: 44px; padding: 0 1.1rem; font: inherit; font-weight: 600; cursor: pointer; background: #fff; color: var(--blue);
+  border: 1px solid #9fb0bd; border-radius: 10px; }
+#explore-clear:hover { background: var(--blue-tint); }
+.segment button:disabled { cursor: not-allowed; }
+.segment button[aria-pressed="false"]:disabled { opacity: .45; }
+.mark { margin-right: .35rem; }
+.mark-2021 { color: #00548a; } .mark-2023 { color: #c65b00; } .mark-2026 { color: #06735b; }
+.hint { max-width: 300px; color: var(--ink-soft); font-size: .8rem; margin-top: .3rem; }
+#explore-error, .error { color: #a32020; font-size: .85rem; margin-top: .3rem; }
+.explore-layout { display: grid; grid-template-columns: minmax(0, 1fr) 430px; gap: 1.25rem; align-items: start; }
+.explore-layout > div, .explore-layout > section { background: var(--surface); border-radius: var(--radius); padding: 1.1rem; min-width: 0; }
+#explore-panel { max-height: 680px; overflow-y: auto; background: var(--surface); border-radius: var(--radius); padding: 1.25rem; }
+#explore-panel h2 { color: #00548a; font-size: 1.15rem; margin-top: .4rem; }
+#explore-panel h3 { font-size: 1rem; margin: 1rem 0 .2rem; }
+#explore-panel h3.year-2021 { color: #00548a; } #explore-panel h3.year-2023 { color: #a84c00; }
+#explore-panel h3.year-2026 { color: #06735b; }
+#explore-panel .summary { padding-left: 1.1rem; margin: .5rem 0; }
+.table-scroll { overflow-x: auto; margin: .5rem 0; }
+#explore-panel table { width: 100%; border-collapse: collapse; font-size: .87rem; }
+#explore-panel th, #explore-panel td { text-align: left; padding: .35rem .45rem; border-bottom: 1px solid #e6ebef; vertical-align: top; }
+#explore-panel td:not(:has(button)) { white-space: nowrap; }
+#explore-panel td { font-variant-numeric: tabular-nums; }
+#explore-panel tr.selected { background: var(--own); }
+.link { background: none; border: 0; padding: 0; font: inherit; color: #00548a; text-align: left; cursor: pointer; text-decoration: underline; }
+[hidden] { display: none !important; }
+@media (max-width: 1100px) { .explore-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 660px) { .explore { padding: 1rem; } .controls > div { width: 100%; }
+                            .controls select, .controls input { width: 100%; } }
+
+/* Rankings page */
+.tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; border-bottom: 1px solid #aab5be; }
+.tabs button { font: inherit; font-weight: 600; padding: .65rem 1.1rem; cursor: pointer; color: var(--ink);
+               background: none; border: 0; border-bottom: 3px solid transparent; }
+.tabs button[aria-selected="true"] { color: #00548a; border-bottom-color: #00548a; }
+.data-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.data-table th, .data-table td { text-align: left; padding: .6rem; border-bottom: 1px solid #e6ecf0; vertical-align: top; }
+.data-table thead th { color: var(--ink-soft); font-size: .84rem; border-bottom: 1px solid #b4c1cb; }
+.data-table .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.data-table tr.own { background: var(--own); }
+.data-table th button { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; text-align: left; }
+.data-table .ahead { font-weight: 700; }
+.data-table a { color: #00548a; }
+.leaders td { vertical-align: middle; }
+.leaders td:last-child { width: 55%; }
+.bar { display: flex; gap: 2px; height: 18px; }
+.bar span { display: block; min-width: 2px; }
+.bar span:last-child { border-radius: 0 4px 4px 0; }
+.key { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .88rem; margin: .5rem 0; }
+.key i { display: inline-block; width: 12px; height: 12px; margin-right: .4rem; vertical-align: -1px; }
+.band-90 { background: #003a61; } .band-75 { background: #2f7fb5; } .band-50 { background: #9cc4de; }
+.year-bar-2021 { background: #00548a; } .year-bar-2023 { background: #c65b00; } .year-bar-2026 { background: #06735b; }
+.verdict { margin: .3rem 0; }
+.sheet td:nth-child(n+6) { min-width: 190px; }
+.sheet td:nth-child(2) { min-width: 200px; }
+.more { margin: 1rem 0; }
+.check { display: flex !important; align-items: center; gap: .5rem; height: 40px; }
+.check input { width: 18px; height: 18px; }
+
+main.explore:not(.services) [role="tabpanel"] { background: var(--surface); border-radius: var(--radius); padding: 1.4rem; margin-top: 1rem; }
+[role="tabpanel"] .controls { padding: 0; margin: 0 0 1.25rem; }

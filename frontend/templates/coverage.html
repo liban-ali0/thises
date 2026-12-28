@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ c.title }} | Competence Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {{ bokeh_cdn|safe }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/explore.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/services.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='img/ostim_logo.png') }}" alt="OSTİM Teknik Üniversitesi" class="logo"></a>
+    <nav>
+      <a href="{{ url_for('home') }}">{{ t.nav_home }}</a>
+      <a href="{{ url_for('services') }}">{{ t.nav_services }}</a>
+      <a href="{{ url_for('explore') }}">{{ explore_nav }}</a>
+      <a href="{{ url_for('rankings') }}">{{ rankings_nav }}</a>
+      <a href="{{ url_for('coverage') }}" aria-current="page">{{ comparison_nav }}</a>
+      <a href="{{ url_for('methodology') }}">{{ t.nav_methodology }}</a>
+      <a href="{{ url_for('analytics') }}">{{ t.nav_analytics }}</a>
+      <div class="lang-toggle">
+        <a href="{{ url_for('set_language', lang='en') }}" lang="en" class="lang-btn {% if lang == 'en' %}active{% endif %}">EN</a>
+        <a href="{{ url_for('set_language', lang='tr') }}" lang="tr" class="lang-btn {% if lang == 'tr' %}active{% endif %}">TR</a>
+      </div>
+    </nav>
+  </header>
+  <main class="explore services pages">
+    <h1>{{ c.title }}</h1><p>{{ c.intro }}</p><p>{{ c.limits }}</p>
+    <p><a href="{{ report21 }}">{{ t.source_official_2021 }}</a> · <a href="{{ report23 }}">{{ t.source_official_2023 }}</a> · <a href="{{ charts26 }}">{{ 'TÜBİTAK 2026 alan grafikleri' if lang == 'tr' else 'TÜBİTAK 2026 field charts' }}</a></p>
+    <form class="controls" method="get" action="{{ url_for('coverage') }}">
+      <div><label for="field">{{ c.field }}</label>
+      <select id="field" name="field"><option value="">{{ c.all }}</option>
+      {% for field in fields %}<option {% if selected == field %}selected{% endif %}>{{ field }}</option>{% endfor %}</select></div>
+      <button class="download" type="submit">{{ c.apply }}</button>
+      <p id="coverage-summary">{{ summary }}</p>
+    </form>
+    <section class="year-section" aria-label="{{ c.chart }}"><p>{{ c.legend }}</p>
+      {% if chart_div %}{{ chart_div|safe }}{% else %}<p>{{ c.empty }}</p>{% endif %}
+    <p class="chart-links"><a href="{{ url_for('universities_2026') }}">{{ '2026 üniversite listeleri' if lang == 'tr' else '2026 university lists' }}</a> · <a href="{{ url_for('ostim_2026') }}">{{ 'OSTİM Teknik Üniversitesi — 2026 yetkinlik grafikleri' if lang == 'tr' else 'OSTİM Technical University — 2026 competence charts' }}</a></p>
+    </section>
+    {% include 'ostim_2026.html' %}
+    <section class="year-section" id="comparison-2026">
+      <h2>{{ '2021, 2023 ve 2026 karşılaştırması' if lang == 'tr' else 'Compare 2021, 2023 and 2026' }}</h2>
+      <p>{{ '2021 ve 2023 sütunları portalın çalışma dosyalarındaki alan puanlarını gösterir. 2026 ortancaları TÜBİTAK’ın etkileşimli alan grafiğindeki üniversite puanlarından hesaplanmıştır. OSTİM Teknik Üniversitesi puanları ayrı sütundadır. Çizgi, o yıl için eşleşen veya yayımlanan değer bulunmadığını gösterir. Eşleşen alan adları kapsamın aynı olduğunu göstermez.' if lang == 'tr' else 'The 2021 and 2023 columns show field scores from the portal workbooks. The 2026 medians are calculated from the university scores in the official interactive field charts. OSTİM Technical University scores appear separately. A dash indicates no matched or published value. Matched field names do not establish identical coverage.' }}</p>
+      <p><a href="{{ report26 }}">{{ 'TÜBİTAK 2026 raporu' if lang == 'tr' else 'TÜBİTAK 2026 report' }}</a> · <a href="{{ charts26 }}">{{ 'Resmî etkileşimli grafikler ve yöntem' if lang == 'tr' else 'Official interactive charts and methodology' }}</a></p>
+      {% macro scores(q, v) %}{{ (q|score ~ ' / ' ~ v|score) if q is not none and v is not none else '—' }}{% endmacro %}
+      <div class="table-scroll"><table class="data-table">
+        <caption>{{ 'Kalite / hacim puanları (0–60 / 0–40)' if lang == 'tr' else 'Quality / volume scores (0–60 / 0–40)' }}</caption>
+        <thead><tr>
+          <th scope="col">{{ c.field }}</th><th scope="col">{{ c.name }}</th><th scope="col">2021</th><th scope="col">2023</th>
+          <th scope="col">{{ '2026 ortancaları' if lang == 'tr' else '2026 medians' }}</th>
+          <th scope="col">OSTİM 2026</th><th scope="col">{{ '2026 üniversite sayısı' if lang == 'tr' else '2026 university count' }}</th>
+        </tr></thead>
+        <tbody>{% for row in comparison26 %}<tr>
+          <td>{{ row.field }}</td><th scope="row">{{ row.label }}</th>
+          <td>{{ scores(row.previous.q21,row.previous.v21) if row.previous else '—' }}</td>
+          <td>{{ scores(row.previous.q23,row.previous.v23) if row.previous else '—' }}</td>
+          <td>{{ scores(row.quality,row.volume) }}</td>
+          <td>{{ scores(row.ostim[0],row.ostim[1]) if row.ostim else '—' }}</td>
+          <td>{{ row.n }}</td>
+        </tr>{% endfor %}</tbody>
+      </table></div>
+    </section>
+    <section class="year-section" id="all-subfields">
+    <h2>{{ c.coverage }}</h2><p>{{ c.note }}</p>
+    <div class="search"><label for="search">{{ c.search }}</label><input id="search" type="search"></div>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr>{% for key in ['field','name','labels','match','q21','v21','q23','v23','dq','dv','source'] %}<th scope="col">{{ c[key] }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in rows %}<tr>
+        <td>{{ row.field }}</td><th scope="row">{{ row.label }}</th>
+        <td>{{ row.label21 }} → {{ row.label23 }}</td><td>{{ c[row.match] }}</td>
+        {% for key in ['q21','v21','q23','v23','dq','dv'] %}<td>{{ row[key]|score if row[key] is not none else '—' }}</td>{% endfor %}
+        <td><a href="{{ row.source }}" target="_blank" rel="noopener noreferrer">{{ c[row.status] }} ({{ row.page }})</a></td>
+      </tr>{% endfor %}</tbody>
+    </table></div>
+    </section>
+  </main>
+  <footer class="site-footer">{{ t.footer_text }}</footer>
+  {{ chart_script|safe }}
+  <script>
+    document.getElementById('search').addEventListener('input', function () {
+      const query = this.value.toLocaleLowerCase(document.documentElement.lang);
+      document.querySelectorAll('#all-subfields tbody tr').forEach(function (row) {
+        row.hidden = !row.textContent.toLocaleLowerCase(document.documentElement.lang).includes(query);
+      });
+    });
+  </script>
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+</body></html>
